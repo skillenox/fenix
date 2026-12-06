@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fénix · puente</title>
+<!-- El hub de pako.lol carga esta página oculta para mostrar la próxima dosis.
+     Solo le responde a pako.lol; la sesión nunca sale de fenix.pako.lol. -->
+<script>
+  (async () => {
+    let partes = null;
+    try {
+      const id = localStorage.getItem("fenix_session_id");
+      if (id) {
+        const r = await fetch("/api/resumen-pako", { headers: { "x-session-id": id } });
+        if (r.ok) partes = (await r.json()).data.partes;
+      }
+    } catch (e) {}
+    parent.postMessage({ pako: "fenix", partes }, "https://pako.lol");
+  })();
+</script>

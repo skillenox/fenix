@@ -1,0 +1,31 @@
+# secretos
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+secrets.json
+credentials*.json
+*.pem
+*.key
+
+# datos locales / bases de datos
+/data/
+/uploads/
+*.db
+*.db-*
+*.sqlite*
+
+# dependencias, builds y copias
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+*.bak.*
+*.orig
+*.tar.gz
+dist/
+build/
